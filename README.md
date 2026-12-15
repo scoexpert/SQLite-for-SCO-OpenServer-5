@@ -8,7 +8,7 @@ More background on the [blog post](https://scoexpert.com/guides/sco-openserver-5
 
 ```sh
 cd /tmp
-curl -LO https://github.com/tachytelic/sqlite-sco-openserver/releases/download/v3.39.4/sqlite-3.39.4-sco507.tar.gz
+curl -LO https://github.com/scoexpert/sqlite-sco-openserver/releases/download/v3.39.4/sqlite-3.39.4-sco507.tar.gz
 gunzip -c sqlite-3.39.4-sco507.tar.gz | tar xf -
 cd sqlite-sco-pkg
 sh install.sh
