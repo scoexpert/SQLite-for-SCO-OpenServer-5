@@ -1,0 +1,22 @@
+How SQLite 3.55.0 was built for SCO OpenServer 5
+================================================
+
+Source: https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz
+SHA-256 1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8
+It was compiled on Linux with GCC 13 for OpenServer 5.
+
+One change, sqlite-3.55.0-sco-terminal.patch: at a terminal, results are boxed
+with plain characters. SQLite uses Unicode ones, which SCO's consoles can't
+show. ".mode qbox" gives the original.
+
+    ./configure --disable-threadsafe --disable-load-extension
+                --disable-readline --all
+                CFLAGS="-O2 -DSQLITE_MAX_PATHLEN=1024 -DSQLITE_NO_COLOR"
+                LDFLAGS=-lsocket
+
+SQLITE_MAX_PATHLEN: SQLite takes its limit from FILENAME_MAX, which is 255 on
+OpenServer. Paths there can be 1024 long.
+SQLITE_NO_COLOR: terminals without colour show the codes as text.
+
+The library is compiled with -fno-pic, HAVE_NANOSLEEP=0 and HAVE_USLEEP=1 as
+well, so that SCO's own linker can use it.

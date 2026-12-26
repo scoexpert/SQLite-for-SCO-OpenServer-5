@@ -1,0 +1,14 @@
+--- a/shell.c
++++ b/shell.c
+@@ -28264,7 +28264,10 @@
+   }else if( eMode==MODE_TTY ){
+     u8 mFlags = p->mode.mFlags;
+     modeFree(&p->mode);
+-    modeChange(p, MODE_QBox);
++    /* SCO OpenServer: its consoles and usual terminal settings have no UTF-8,
++    ** so draw the box with plain characters. ".mode qbox" is the original. */
++    modeChange(p, MODE_Table);
++    modeSetStr(&p->mode.spec.zNull, "NULL");
+     p->mode.bAutoScreenWidth = 1;
+     p->mode.spec.eText = QRF_TEXT_Relaxed;
+     p->mode.spec.nCharLimit = DFLT_CHAR_LIMIT;
