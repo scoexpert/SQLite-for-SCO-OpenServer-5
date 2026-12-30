@@ -2,13 +2,13 @@
 
 A complete SQL database that keeps everything in one ordinary file. There is no server to run and nothing to set up, so it suits shell scripts, reports and small applications.
 
-This is SQLite 3.55.0, packaged by SCO Expert and tested on OpenServer 5.0.5, 5.0.6 and 5.0.7. It needs nothing else installed.
+This is SQLite 3.55.0 (package 3.55.0a), packaged by SCO Expert and tested on OpenServer 5.0.5, 5.0.6 and 5.0.7. It needs nothing else installed.
 
 **[Download SQLite 3.55.0](https://github.com/scoexpert/SQLite-for-SCO-OpenServer-5/releases/latest)** · [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/)
 
 ## Install
 
-If you have our SQLite 3.39.4, move it aside first, or the package will refuse to install:
+Our 3.55.0 package is updated by the commands below. If you have our SQLite 3.39.4, move it aside first, or the package will refuse to install:
 
 ```sh
 mv /usr/local/bin/sqlite3 /usr/local/bin/sqlite3-3.39.4
@@ -18,14 +18,14 @@ mv /usr/local/include/sqlite3.h /usr/local/include/sqlite3-3.39.4.h
 As root, in an empty directory on the SCO machine, download the package with [our curl](https://github.com/scoexpert/curl-for-SCO-OpenServer-5):
 
 ```sh
-/usr/local/bin/curl -LO https://github.com/scoexpert/SQLite-for-SCO-OpenServer-5/releases/download/v3.55.0/sqlite-3.55.0-vols.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/SQLite-for-SCO-OpenServer-5/releases/download/v3.55.0a/sqlite-3.55.0a-vols.tar.gz
 ```
 
 Or download it on another machine and copy it over. Then, in the same directory:
 
 ```sh
-gunzip -c sqlite-3.55.0-vols.tar.gz | tar xf -
-/etc/custom -i -z `pwd`/sqlite-3.55.0-vols -p Scoexpert:SQLITE
+gunzip -c sqlite-3.55.0a-vols.tar.gz | tar xf -
+/etc/custom -i -z `pwd`/sqlite-3.55.0a-vols -p Scoexpert:SQLITE
 /etc/custom -v strict -p Scoexpert:SQLITE
 /usr/local/bin/sqlite3 -version
 ```
@@ -79,7 +79,7 @@ sqlite3 stock.db ".backup backup.db"
 
 The database file is the same on every system. You can copy it to Linux or Windows and open it there, or the other way round.
 
-The manual is plain text: `more /opt/K/Scoexpert/SQLITE/3.55.0/share/doc/sqlite/sqlite3.txt`
+The manual is plain text: `more /opt/K/Scoexpert/SQLITE/3.55.0a/share/doc/sqlite/sqlite3.txt`
 
 ## Use it from C programs
 
@@ -91,6 +91,10 @@ gcc -I/usr/local/include -o example example.c /usr/local/lib/libsqlite3.a -lsock
 ```
 
 [example.c](example.c) is a small program to start from. SQLite becomes part of your program, so the finished program runs on machines without this package.
+
+## What 3.55.0a corrects
+
+Our first 3.55.0 package gave the SQL functions `sin()`, `cos()` and `tan()` the wrong sign for about a quarter of the angles above 100 radians. The fault is in OpenServer's own maths library, so this package brings its own versions of them, and of powers. If you built a C program with our `libsqlite3.a`, link it again.
 
 ## What's new since 3.39.4
 
@@ -123,8 +127,8 @@ SQLite's own tests were run on all three versions, including its simulated crash
 
 ## Source
 
-The source is SQLite's own [sqlite-autoconf-3550000.tar.gz](https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz), with one small change so that tables on screen use characters every SCO terminal can show. The change, and how it was built, are in [sco](sco).
+The source is SQLite's own [sqlite-autoconf-3550000.tar.gz](https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz), with one small change so that tables on screen use characters every SCO terminal can show, and with corrected maths functions. The changes, and how it was built, are in [sco](sco).
 
 ## Licence
 
-SQLite is in the [public domain](https://www.sqlite.org/copyright.html): free to use for any purpose.
+SQLite is in the [public domain](https://www.sqlite.org/copyright.html): free to use for any purpose. The corrected maths functions come from musl, under the [MIT licence](sco/maths/MUSL.txt).
